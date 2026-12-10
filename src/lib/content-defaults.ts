@@ -54,7 +54,8 @@ export const CONTENT_DEFAULTS = {
     },
     {
       question: 'How much will it cost?',
-      answer: "Pricing hasn't been announced yet. It will be shared before the first release.",
+      answer:
+        'Notes are free. Pro is £9 a month and Business is £18, and every account gets the paid features free for 14 days. The full breakdown is on the pricing page at myore.app/pricing.',
     },
     {
       question: 'What happens when I join the waitlist?',

@@ -1,5 +1,5 @@
 import { Briefcase, CalendarDays, Gauge, Layers, Phone, Users, Wrench } from "lucide-react";
-import { Wordmark } from "@/components/landing/Hopper";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { OreRidge } from "@/components/landing/OreRidge";
 import { WaitlistForm } from "@/components/landing/WaitlistForm";
 import { ScratchpadDemo } from "@/components/landing/ScratchpadDemo";
@@ -18,7 +18,7 @@ import type { Content } from "@/lib/content";
 export function LandingPage({ content }: { content: Content }) {
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
-      <SiteHeader />
+      <SiteHeader cta={{ href: "#join", label: "Join the waitlist" }} />
       <main>
         <Hero content={content} />
         <Capabilities />
@@ -31,40 +31,6 @@ export function LandingPage({ content }: { content: Content }) {
       </main>
       <SiteFooter tagline={content.footer.tagline} />
     </div>
-  );
-}
-
-function SiteHeader() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-paper/85 backdrop-blur">
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 md:grid-cols-[1fr_auto_1fr] md:px-8">
-        <a href="#top" aria-label="My Ore home" className="min-w-0">
-          <Wordmark />
-        </a>
-        <nav className="hidden items-center gap-8 md:flex">
-          <a href="#notes" className="label text-ink-soft hover:text-primary">
-            Product
-          </a>
-          <a href="#sort" className="label text-ink-soft hover:text-primary">
-            How it works
-          </a>
-          <a href="#agents" className="label text-ink-soft hover:text-primary">
-            Agents
-          </a>
-          <a href="#faq" className="label text-ink-soft hover:text-primary">
-            Questions
-          </a>
-        </nav>
-        <div className="flex justify-end">
-          <a
-            href="#join"
-            className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-primary"
-          >
-            Join the waitlist
-          </a>
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -413,27 +379,5 @@ function FinalCta({ content }: { content: Content }) {
         </div>
       </div>
     </section>
-  );
-}
-
-function SiteFooter({ tagline }: { tagline: string }) {
-  return (
-    <footer className="border-t border-hairline bg-paper">
-      <div className="mx-auto grid max-w-7xl gap-5 px-5 py-8 sm:grid-cols-3 sm:items-center md:px-8">
-        <Wordmark />
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 sm:justify-center">
-          <a href="#sort" className="label text-ink-soft hover:text-primary">
-            How it works
-          </a>
-          <a href="#agents" className="label text-ink-soft hover:text-primary">
-            Agents
-          </a>
-          <a href="#faq" className="label text-ink-soft hover:text-primary">
-            Questions
-          </a>
-        </nav>
-        <p className="text-sm text-ink-soft sm:text-right">{tagline} © {new Date().getFullYear()} My Ore</p>
-      </div>
-    </footer>
   );
 }

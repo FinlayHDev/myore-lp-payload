@@ -28,10 +28,10 @@ export function Hopper({
   );
 }
 
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <span className={cn("flex items-center gap-3", className)}>
-      <Hopper blank className="h-9 w-auto shrink-0" alt="" />
+      <Hopper blank tone={tone} className="h-9 w-auto shrink-0" alt="" />
       <span className="font-display text-lg font-bold tracking-[0.2em]">MY ORE</span>
     </span>
   );
