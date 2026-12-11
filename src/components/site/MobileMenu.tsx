@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { APP_URL } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 /**
@@ -93,6 +94,16 @@ export function MobileMenu({
             )}
           >
             {cta.label}
+          </a>
+          <a
+            href={APP_URL}
+            onClick={() => setOpen(false)}
+            className={cn(
+              "mt-3 flex min-h-12 items-center justify-center rounded border font-semibold",
+              night ? "border-white/25 text-white" : "border-hairline text-ink",
+            )}
+          >
+            Sign in
           </a>
         </nav>
       )}

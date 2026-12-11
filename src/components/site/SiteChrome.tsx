@@ -1,5 +1,6 @@
 import { Wordmark } from "@/components/landing/Hopper";
 import { MobileMenu } from "@/components/site/MobileMenu";
+import { APP_URL } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 /**
@@ -48,6 +49,15 @@ export function SiteHeader({ cta, current, tone = "paper" }: { cta: Cta; current
           ))}
         </nav>
         <div className="flex items-center justify-end gap-2">
+          <a
+            href={APP_URL}
+            className={cn(
+              "hidden items-center px-3 py-2.5 text-sm font-semibold transition-colors sm:inline-flex",
+              night ? "text-[#c8d0e0] hover:text-white" : "text-ink-soft hover:text-primary",
+            )}
+          >
+            Sign in
+          </a>
           <a
             href={cta.href}
             className={cn(
