@@ -76,12 +76,18 @@ export function SiteHeader({ cta, current, tone = "paper" }: { cta: Cta; current
 
 export function SiteFooter({ tagline, tone = "paper" }: { tagline: string; tone?: "paper" | "night" }) {
   const night = tone === "night";
+  const footerLinks = [
+    ...NAV_LINKS,
+    { href: "/privacy", label: "Privacy" },
+    { href: "/terms", label: "Terms" },
+    { href: "/support", label: "Support" },
+  ];
   return (
     <footer className={cn("border-t", night ? "border-white/10 bg-[#080f22] text-white" : "border-hairline bg-paper")}>
       <div className="mx-auto grid max-w-7xl gap-5 px-5 py-8 sm:grid-cols-[auto_1fr_auto] sm:items-center md:px-8">
         <Wordmark tone={night ? "light" : "dark"} />
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 sm:justify-center">
-          {NAV_LINKS.map((link) => (
+          {footerLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
